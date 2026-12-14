@@ -11,7 +11,12 @@
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
-          "style": "scss"
+          "style": "scss",
+          "changeDetection": "OnPush"
+        },
+        "angular-eslint:component": {
+          "style": "scss",
+          "changeDetection": "OnPush"
         }
       },
       "root": "",

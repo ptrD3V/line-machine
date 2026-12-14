@@ -20,11 +20,11 @@ import { MachinesApiService } from '../services/machines-api.service';
 
 const POLL_INTERVAL_MS = 5000;
 
-type MachineStoreState = {
+interface MachineStoreState {
   loading: boolean;
   loaded: boolean;
   error: string | null;
-};
+}
 
 export const MachineStore = signalStore(
   { providedIn: 'root' },

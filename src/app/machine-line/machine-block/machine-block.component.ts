@@ -1,5 +1,5 @@
 import { TitleCasePipe } from '@angular/common';
-import { Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { machineStateIcon, machineTypeIcon } from '../../utils/machine-icon';
 import { MachineState, MachineType } from '../../models/machine.model';
@@ -10,6 +10,7 @@ import { MachineState, MachineType } from '../../models/machine.model';
   styleUrl: './machine-block.component.scss',
   templateUrl: './machine-block.component.html',
   host: { '[class]': '"state-" + state()', '[attr.title]': 'message()' },
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MachineBlockComponent {
   readonly type = input.required<MachineType>();

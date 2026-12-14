@@ -7,7 +7,13 @@ runs:
     - uses: actions/setup-node@v7
       with:
         node-version-file: .nvmrc
-        cache: npm
+    # reuse installed dependencies until the Node version or lockfile changes
+    - uses: actions/cache@v6
+      id: modules
+      with:
+        path: node_modules
+        key: modules-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.nvmrc', 'package-lock.json') }}
     # use the npm version pinned in package.json; the npm bundled with Node rejects the lockfile
-    - run: npx --yes "$(node -p "require('./package.json').packageManager")" ci
+    - if: steps.modules.outputs.cache-hit != 'true'
+      run: npx --yes "$(node -p "require('./package.json').packageManager")" ci
       shell: bash

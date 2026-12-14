@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { DateTimeComponent } from '../../date-time/date-time.component';
 import { ProfileComponent } from '../../profile/profile.component';
 
@@ -7,5 +7,6 @@ import { ProfileComponent } from '../../profile/profile.component';
   imports: [DateTimeComponent, ProfileComponent],
   styleUrl: './header.component.scss',
   templateUrl: './header.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderComponent {}

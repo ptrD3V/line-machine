@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { patchState, signalStore, withHooks, withMethods, withState } from '@ngrx/signals';
 import { setAllEntities, withEntities } from '@ngrx/signals/entities';
@@ -54,8 +55,12 @@ export const MachineStore = signalStore(
                 }
                 patchState(store, { loaded: true, error: null });
               }),
-              catchError((e: Error) => {
-                patchState(store, { error: e.message });
+              catchError((e: unknown) => {
+                const error =
+                  e instanceof HttpErrorResponse || e instanceof Error
+                    ? e.message
+                    : 'Unknown error';
+                patchState(store, { error });
                 return EMPTY;
               }),
               finalize(() => patchState(store, { loading: false })),

@@ -1,0 +1,13 @@
+name: Setup
+description: Install Node and project dependencies
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+    # use the npm version pinned in package.json; the npm bundled with Node rejects the lockfile
+    - run: npx --yes "$(node -p "require('./package.json').packageManager")" ci
+      shell: bash

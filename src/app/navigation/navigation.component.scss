@@ -53,7 +53,7 @@ li {
 
 .state-running .state-icon {
   color: var(--success-color);
-  animation: rotate 2s linear infinite;
+  animation: rotate 2s linear infinite reverse;
 }
 
 .state-error .state-icon,

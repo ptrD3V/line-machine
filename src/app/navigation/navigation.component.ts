@@ -1,5 +1,5 @@
 import { TitleCasePipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { MachineStore } from '../store/machine.store';
 import { machineStateIcon } from '../utils/machine-icon';
@@ -9,6 +9,7 @@ import { machineStateIcon } from '../utils/machine-icon';
   imports: [MatIcon, TitleCasePipe],
   styleUrl: './navigation.component.scss',
   templateUrl: './navigation.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavigationComponent {
   protected readonly store = inject(MachineStore);
